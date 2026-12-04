@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package l8p4_ikergarcia;
+import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 /**
  *
@@ -10,6 +12,7 @@ import java.util.Scanner;
  */
 public class L8P4_IkerGarcia {
 static Scanner leer = new Scanner (System.in);
+static Random r = new Random();
     /**
      * @param args the command line arguments
      */
@@ -24,10 +27,8 @@ static Scanner leer = new Scanner (System.in);
                     break;
                 case 2: 
                     break;
-                case 3:
-                    break;
                 default:{
-                    
+                    System.out.println("hoy me doy de baja");
                 }
     }
     
@@ -42,5 +43,20 @@ static Scanner leer = new Scanner (System.in);
         System.out.println("4.salir");
         int op=leer.nextInt();
         return op;
+    }
+    public static void ejercicio1(){
+        System.out.println("ingrese valor minimo : ");
+        int mn = leer.nextInt();
+        System.out.println("ingrese el valor maximo : ");
+        int mx = leer.nextInt();
+        ArrayList<Integer> listar= new ArrayList<>();
+        
+    }
+    public static ArrayList<Integer> llenarlista(ArrayList<Integer> x,int mn , int mx){
+        ArrayList<Integer> temp = new ArrayList<>();
+        for (int i = 0; i < x.size(); i++){
+                temp.add(1+r.nextInt());
+        }
+        return temp;
     }
 }
