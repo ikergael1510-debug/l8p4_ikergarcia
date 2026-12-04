@@ -13,6 +13,7 @@ import java.util.Scanner;
 public class L8P4_IkerGarcia {
 static Scanner leer = new Scanner (System.in);
 static Random r = new Random();
+static ArrayList<producto> productos = new ArrayList<producto>();
     /**
      * @param args the command line arguments
      */
@@ -25,14 +26,14 @@ static Random r = new Random();
                     
                 }
                     break;
-                case 2: 
+                case 2: ejercicio2();
                     break;
                 default:{
                     System.out.println("hoy me doy de baja");
                 }
-                op= menu();
+                
     }
-    
+    op= menu();
 }
         
     }
@@ -139,4 +140,41 @@ static Random r = new Random();
      }
      return temp;
             }
-}
+ public static void ejercicio2(){
+     
+     int opciones = 0 ;
+     while (opciones!=7){
+         System.out.println("1.registrar producto");
+         System.out.println("2. mostrar inventario");
+         System.out.println("3. buscar por codigo");
+         System.out.println("4. buscar por nombre");
+         System.out.println("5. valor total del inventario");
+         System.out.println("6. producto mas caro");
+         opciones= leer.nextInt();
+         switch (opciones){
+             case 1:{
+              System.out.println("codigo: ");
+              int codigo= leer.nextInt();
+              System.out.println( "Nombre : ");
+              String nombre = leer.next();
+              System.out.println("precio");
+              double precio = leer.nextDouble();
+              
+              System.out.println("stock ");
+              int stock = leer.nextInt();
+              
+              System.out.println("producto registrado");
+              
+              producto temp = new producto(codigo, nombre, precio, stock);
+              productos.add(temp);
+              
+             }
+             case 2:{
+                 System.out.println("");
+             }
+             
+          }
+         opciones = leer.nextInt();
+     }
+     }
+ }
