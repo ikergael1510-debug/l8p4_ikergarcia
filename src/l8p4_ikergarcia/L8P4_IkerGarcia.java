@@ -50,13 +50,74 @@ static Random r = new Random();
         System.out.println("ingrese el valor maximo : ");
         int mx = leer.nextInt();
         ArrayList<Integer> listar= new ArrayList<>();
+        listar=generarLista(listar,mn,mx);
+        ImprimirLista(listar);
+        
         
     }
-    public static ArrayList<Integer> llenarlista(ArrayList<Integer> x,int mn , int mx){
-        ArrayList<Integer> temp = new ArrayList<>();
+    public static ArrayList<Integer> generarLista(ArrayList<Integer> x,int mn , int mx){
+        ArrayList<Integer> temp = new ArrayList<>(mx);
         for (int i = 0; i < x.size(); i++){
                 temp.add(1+r.nextInt());
         }
         return temp;
     }
+    public static void ImprimirLista ( ArrayList<Integer> X){
+                for(int i=0;i<X.size();i++){
+                System.out.println(X.get(i));
+                }
+}
+ public static int mayor(ArrayList<Integer> X){
+     int mayor = X.get(0);
+     for(int i=0;i<X.size();i++){
+            if(X.get(i)>mayor){
+            mayor=X.get(i);
+     
+ }
+            
+}
+     return mayor;
+ }
+ public static int menor(ArrayList<Integer> X){
+     int menor = X.get(0);
+     for(int i=0;i<X.size();i++){
+            if(X.get(i)<menor){
+            menor=X.get(i);
+     
+ }
+            
+}
+     return menor;
+ }
+ public static int contarPares(ArrayList<Integer> X){
+     int cont = 0;
+     for (int i = 0; i < X.size(); i++) {
+         if(X.get(i)%2==0){
+             cont++;
+         }
+     }
+     return cont;
+ }
+ public static int contarImpares(ArrayList<Integer> X){
+     int cont = 0;
+     for (int i = 0; i < X.size(); i++) {
+         if(X.get(i)%2!=0){
+             cont++;
+         }
+     }
+     return cont;
+ }
+ public static ArrayList<Integer> filtrarMayorAlPromedio(ArrayList<Integer> X){ 
+     int mayor= 0;
+     int promedio =0;
+     for (int i = 0; i < X.size(); i++) {
+         promedio+=X.get(i);
+         mayor++;
+         
+             }
+     promedio=promedio/mayor;
+     for (int i = 0; i < X.size(); i++) {
+         
+     }
+            }
 }
