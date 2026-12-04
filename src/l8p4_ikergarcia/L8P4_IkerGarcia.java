@@ -21,7 +21,7 @@ static Random r = new Random();
         int op= menu();
         while(op!=0){
             switch(op){
-                case 1:{
+                case 1:{ejercicio1();
                     
                 }
                     break;
@@ -30,6 +30,7 @@ static Random r = new Random();
                 default:{
                     System.out.println("hoy me doy de baja");
                 }
+                op= menu();
     }
     
 }
@@ -49,25 +50,39 @@ static Random r = new Random();
         int mn = leer.nextInt();
         System.out.println("ingrese el valor maximo : ");
         int mx = leer.nextInt();
+        while(mn<12||mx>20||mn>mn){
+            System.out.println("ingrese un min de 12 y un max de 20 y el mn no puede ser menor que el max");
+            System.out.println("ingrese valor minimo : ");
+             mn = leer.nextInt();
+            System.out.println("ingrese el valor maximo : ");
+             mx = leer.nextInt();
+        }
         ArrayList<Integer> listar= new ArrayList<>();
         listar=generarLista(listar,mn,mx);
         ImprimirLista(listar);
+        System.out.println("el total de pares es "+contarPares(listar));
+        System.out.println("el total de impares es "+ contarImpares(listar));
+        ArrayList<Integer> lista= new ArrayList<>();
+        lista=filtrarMayorAlPromedio(listar);
+        ImprimirLista(lista);
         
         
     }
     public static ArrayList<Integer> generarLista(ArrayList<Integer> x,int mn , int mx){
-        ArrayList<Integer> temp = new ArrayList<>(mx);
-        for (int i = 0; i < x.size(); i++){
-                temp.add(1+r.nextInt());
+        ArrayList<Integer> temp = new ArrayList<>();
+        int tam=r.nextInt(mn, mx);
+        for (int i = 0; i < tam; i++){
+                temp.add(1+r.nextInt(mn, mx));
         }
         return temp;
     }
     public static void ImprimirLista ( ArrayList<Integer> X){
                 for(int i=0;i<X.size();i++){
-                System.out.println(X.get(i));
+                System.out.print("["+X.get(i)+"]");
                 }
+                System.out.println("");
 }
- public static int mayor(ArrayList<Integer> X){
+ public static int obtenermayor(ArrayList<Integer> X){
      int mayor = X.get(0);
      for(int i=0;i<X.size();i++){
             if(X.get(i)>mayor){
@@ -78,7 +93,7 @@ static Random r = new Random();
 }
      return mayor;
  }
- public static int menor(ArrayList<Integer> X){
+ public static int obtenermenor(ArrayList<Integer> X){
      int menor = X.get(0);
      for(int i=0;i<X.size();i++){
             if(X.get(i)<menor){
@@ -109,6 +124,7 @@ static Random r = new Random();
  }
  public static ArrayList<Integer> filtrarMayorAlPromedio(ArrayList<Integer> X){ 
      int mayor= 0;
+     ArrayList<Integer> temp = new ArrayList<>();
      int promedio =0;
      for (int i = 0; i < X.size(); i++) {
          promedio+=X.get(i);
@@ -117,7 +133,10 @@ static Random r = new Random();
              }
      promedio=promedio/mayor;
      for (int i = 0; i < X.size(); i++) {
-         
+         if(X.get(i)>=promedio){
+             temp.add(X.get(i));
+         }
      }
+     return temp;
             }
 }
